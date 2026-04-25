@@ -1,0 +1,28 @@
+name: Java CI
+
+on:
+  - push
+  - pull_request
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      # Trỏ đúng vào thư mục Bai3 và chạy cả test lẫn package
+      - name: Build
+        run: mvn -f Bai3/pom.xml clean test package
+
+      # Thêm path để GitHub biết chỗ lấy file .jar
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: week9-jar
+          path: Bai3/target/*.jar
