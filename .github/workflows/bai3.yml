@@ -16,7 +16,7 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      # Trỏ đúng vào thư mục Bai3 và chạy cả test lẫn package
+
       - name: Build
         run: mvn -f Bai3/pom.xml clean test package
 
