@@ -19,6 +19,6 @@ public class CalculatorTest {
     @Test
     public void testMultiply() {
         Calculator calc = new Calculator();
-        assertEquals(15, calc.multiply(3, 5), "3 * 5 phải bằng 15");
+        assertEquals(15, calc.multiply(3, 5), "3 * 5 phải bằng 15");//
     }
 }
