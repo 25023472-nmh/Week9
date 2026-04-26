@@ -3,13 +3,16 @@ name: Bai 4 - Matrix Testing
 on:
   push:
     branches: [ "master", "main" ]
+    paths:
+      - 'Bai4/**'  # Chỉ kích hoạt khi có thay đổi trong thư mục Bai4
   pull_request:
     branches: [ "master", "main" ]
+    paths:
+      - 'Bai4/**'
 
 jobs:
-  build-and-test:
+  test-matrix:
     name: Run on ${{ matrix.os }}
-
     strategy:
       fail-fast: false
       matrix:
@@ -29,5 +32,4 @@ jobs:
           cache: maven
 
       - name: Execute Tests for Bai 4
-
         run: mvn -f Bai4/pom.xml clean test
