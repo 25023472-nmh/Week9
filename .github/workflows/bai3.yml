@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "master", "main" ]
     paths:
-      - 'Bai3/**'  # Chỉ kích hoạt khi có thay đổi trong thư mục Bai3
+      - 'Bai3/**'
   pull_request:
     branches: [ "master", "main" ]
     paths:

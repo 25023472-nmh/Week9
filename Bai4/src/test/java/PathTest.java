@@ -12,7 +12,7 @@ public class PathTest {
 
     @Test
     void testHardcodedPath_FailsOnLinuxAndMac() {
-        String expectedPath = "config\\settings.xml"; // Code cứng kiểu Windows
+        String expectedPath = "config\\settings.xml";
         File file = new File("config", "settings.xml");
 
 
