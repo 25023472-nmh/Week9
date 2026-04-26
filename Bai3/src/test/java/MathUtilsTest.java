@@ -8,6 +8,6 @@ public class MathUtilsTest {
     @Test
     public void testAddSuccess() {
         MathUtils math = new MathUtils();
-        assertEquals(5, math.add(2, 3));
+        assertEquals(5, math.add(2, 3));//
     }
 }
