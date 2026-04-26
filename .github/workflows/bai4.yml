@@ -1,14 +1,14 @@
-name: Cross-Platform Path Testing
+name: Bai 4 - Matrix Testing
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "master", "main" ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "master", "main" ]
 
 jobs:
-  test-matrix:
-    name: Test on ${{ matrix.os }}
+  build-and-test:
+    name: Run on ${{ matrix.os }}
 
     strategy:
       fail-fast: false
@@ -18,7 +18,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Checkout Source Code
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -28,5 +28,6 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run Maven Tests
-        run: mvn clean test
+      - name: Execute Tests for Bai 4
+
+        run: mvn -f Bai4/pom.xml clean test
