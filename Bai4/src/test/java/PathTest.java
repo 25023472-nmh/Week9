@@ -21,6 +21,6 @@ public class PathTest {
         assertTrue(actualPath.contains("config"), "Đường dẫn thiếu thư mục config");
         assertTrue(actualPath.contains("settings.xml"), "Đường dẫn thiếu tên file");
 
-        assertTrue(actualPath.contains(File.separator), "Đường dẫn không dùng chuẩn phân cách của OS");
+        assertTrue(actualPath.contains(File.separator), "Đường dẫn không dùng chuẩn phân cách của OS");//
     }
 }
