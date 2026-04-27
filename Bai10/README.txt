@@ -61,3 +61,33 @@ dẫn đến việc nó bỏ qua toàn bộ file test trong dự án (Tests run:
 Cách sửa: Nâng cấp phiên bản của maven-surefire-plugin lên 2.22.2 (phiên bản bắt đầu hỗ trợ tốt JUnit 5).
 Sau khi nâng cấp, log ghi nhận Tests run: 3, chứng tỏ pipeline đã thực sự quét được thư viện JUnit 5, thực thi test và
 pass thành công.
+
+Câu 3:Tạo lỗi
+Hành động tạo lỗi: Em chủ động thay đổi logic tính toán trong source code để làm sai lệch kết quả, khiến Unit Test chạy thất bại.
+Cụ thể, trong file src/main/java/com/lab/ShippingCalculator.java, ở phương thức calculate đối với loại hàng STANDARD,
+em cố tình cộng thêm phí phụ thu là 99 đồng.
++Code gốc (đúng): if (type.equals("STANDARD")) return weight * 3000;
++Code cố tình làm sai: if (type.equals("STANDARD")) return weight * 3000 + 99;
+
+Đoạn mã Fail:
+[ERROR] Failures:
+[ERROR]   ShippingCalculatorTest.testStandard:11 expected: <15000.0> but was: <15099.0>
+[INFO]
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+Error: Process completed with exit code 1.
+
+Giải thích nguyên nhân kỹ thuật của lỗi: Lỗi này là do sai lệch logic nghiệp vụ (Business Logic Error) và bị phát hiện bởi
+bộ Unit Test tự động.Trong file kiểm thử ShippingCalculatorTest.java, test case testStandard() truyền vào weight = 5 và
+loại STANDARD. Nó kỳ vọng hàm sẽ tính toán và trả về chính xác con số 15000.0 (vì $5 \times 3000 = 15000$).
+Tuy nhiên, do mã nguồn bị em sửa thành cộng thêm 99, kết quả thực tế hàm trả về là 15099.0. Hàm assertEquals(15000.0, 15099.0)
+so sánh thấy không khớp nên đã ném ra ngoại lệ AssertionFailedError và đánh rớt test case (Fail).
+Công cụ Maven (maven-surefire-plugin) phát hiện có test bị Fail nên trả về mã lỗi exit code 1, khiến quy trình Build lập tức bị
+đánh dấu là thất bại và hiển thị cảnh báo đỏ trên GitHub Actions.
+
+Sửa và push lại: Em tiến hành xóa bỏ đoạn + 99 sai logic trong file ShippingCalculator.java
+Đưa mã nguồn về đúng trạng thái ban đầu (return weight * 3000;).
+Sau đó commit và push lại nhánh này lên GitHub.
+Lúc này, logic đã chuẩn, bộ test chạy thành công 3/3 (Tests run: 3, Failures: 0) và pipeline đã hoàn toàn xanh trở lại
