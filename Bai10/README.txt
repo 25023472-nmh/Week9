@@ -43,17 +43,21 @@ Cách sửa:
 Đổi <version>9.9.9</version> thành một phiên bản thực tế đang được hỗ trợ, ví dụ 1.4.14.
 Sửa xong, commit và push lên GitHub để pipeline vượt qua lỗi này.
 
-Lỗi 3: Maven Surefire Plugin phiên bản cũ không tương thích với JUnit 5
-Vị trí lỗi: File Bai10/pom.xml, nằm ở cấu hình plugin maven-surefire-plugin trong thẻ <build>.
-Đoạn log bằng chứng từ GitHub Actions:
--[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.12.4:test (default-test) on project
- shipping-app: Execution default-test of goal org.apache.maven.plugins:maven-surefire-plugin:2.12.4:test failed:
- There was an error in the forked process
+Lỗi 3: Lỗi xanh giả (False Positive) do Maven Surefire Plugin bỏ qua Unit Test
+Vị trí lỗi: File pom.xml, cấu hình maven-surefire-plugin đang ở phiên bản 2.12.4.
 
-Giải thích nguyên nhân kỹ thuật: Dự án này sử dụng framework JUnit 5 (org.junit.jupiter) để viết Unit Test.
-Tuy nhiên, plugin chịu trách nhiệm chạy test của Maven là maven-surefire-plugin lại được cấu hình ở phiên bản 2.12.4.
-Đây là một phiên bản rất cũ, chỉ hỗ trợ tốt cho JUnit 3 và 4.
-Để plugin này có thể nhận diện và thực thi được các class test của JUnit 5, nó yêu cầu phiên bản tối thiểu từ 2.22.0 trở lên.
+Bằng chứng (Log từ GitHub Actions):
 
-Cách sửa: Nâng cấp phiên bản của maven-surefire-plugin lên 2.22.2.
-Sửa xong, commit và push lên GitHub. Lúc này toàn bộ 3 lỗi đã được khắc phục, pipeline sẽ chạy xanh (Success) hoàn toàn.
+Đoạn mã
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+Giải thích nguyên nhân kỹ thuật: Pipeline báo tích xanh (Success) nhưng thực chất đây là một "tích xanh giả" (False Positive).
+Dự án sử dụng framework JUnit 5 (org.junit.jupiter) để viết test, nhưng plugin chịu trách nhiệm chạy test là
+maven-surefire-plugin lại được cấu hình ở bản 2.12.4 (quá cũ). Bản này không hỗ trợ nhận diện JUnit 5
+dẫn đến việc nó bỏ qua toàn bộ file test trong dự án (Tests run: 0). Một CI pipeline sinh ra để tự động kiểm thử mà
+ lại không chạy một test case nào thì được coi là một pipeline hỏng (broken).
+
+Cách sửa: Nâng cấp phiên bản của maven-surefire-plugin lên 2.22.2 (phiên bản bắt đầu hỗ trợ tốt JUnit 5).
+Sau khi nâng cấp, log ghi nhận Tests run: 3, chứng tỏ pipeline đã thực sự quét được thư viện JUnit 5, thực thi test và
+pass thành công.
