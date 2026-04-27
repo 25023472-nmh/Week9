@@ -16,6 +16,9 @@
         <module>Bai5</module>
         <module>Bai6</module>
         <module>Bai7</module>
+        <module>Bai8</module>
+        <module>Bai9</module>
+        <module>Bai10</module>
     </modules>
 
     <properties>
