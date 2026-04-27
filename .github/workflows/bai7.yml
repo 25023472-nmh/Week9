@@ -25,13 +25,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-
       - name: Run Checkstyle (fail build)
         run: mvn clean verify
 
-
       - name: Run Checkstyle Reviewer
         uses: dbelyaev/action-checkstyle@master
+        if: always()
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           level: 'error'
