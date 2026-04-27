@@ -21,9 +21,18 @@ Cách sửa: Thêm action actions/checkout@v3 vào dòng đầu tiên của ph�
 Lỗi 2: Phiên bản thư viện (dependency) ảo, không tồn tại
 Vị trí lỗi: File Bai10/pom.xml, nằm ở cấu hình phiên bản của thư viện logback-classic.
 Đoạn log bằng chứng từ GitHub Actions:
- -"[ERROR] Failed to execute goal on project shipping-app: Could not resolve dependencies for project com.lab:shipping-app:
-   jar:1.0-SNAPSHOT: Could not find artifact ch.qos.logback:logback-classic:jar:9.9.9 in central
-   (https://repo.maven.apache.org/maven2) -> [Help 1] "
+ -Failed to execute goal on project shipping-app: Could not resolve dependencies for project com.lab:shipping-app:jar:1.0-SNAPSHOT
+  Error:  dependency: ch.qos.logback:logback-classic:jar:9.9.9 (compile)
+  Error:  	Could not find artifact ch.qos.logback:logback-classic:jar:9.9.9 in central (https://repo.maven.apache.org/maven2)
+  Error:
+  Error:  -> [Help 1]
+  Error:
+  Error:  To see the full stack trace of the errors, re-run Maven with the -e switch.
+  Error:  Re-run Maven using the -X switch to enable full debug logging.
+  Error:
+  Error:  For more information about the errors and possible solutions, please read the following articles:
+  Error:  [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+  Error: Process completed with exit code 1.
 
 Giải thích nguyên nhân kỹ thuật: File pom.xml đang khai báo thư viện logback-classic với phiên bản là 9.9.9.
 Đây là một phiên bản không có thật trên kho lưu trữ trung tâm của Maven (Maven Central Repository).
